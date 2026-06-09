@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Timer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Pomodoro Timer</h1>
+        
+        <!-- Timer Display -->
+        <div class="timer-display">
+            <div class="phase">Work</div>
+            <div class="time" id="timer-display">25:00</div>
+            <div class="session-info">Session 1 / 4</div>
+        </div>
+        
+        <!-- Controls -->
+        <div class="controls">
+            <button id="start-btn" class="btn btn-primary">Start</button>
+            <button id="pause-btn" class="btn btn-secondary" disabled>Pause</button>
+            <button id="reset-btn" class="btn btn-secondary">Reset</button>
+        </div>
+        
+        <!-- Statistics -->
+        <div class="statistics">
+            <h2>Today's Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-label">Completed Sessions</div>
+                    <div class="stat-value" id="completed-sessions">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Total Time</div>
+                    <div class="stat-value" id="total-time">0h 0m</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Focus Time</div>
+                    <div class="stat-value" id="focus-time">0h 0m</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/timer.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+</body>
+</html>
